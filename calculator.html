@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlueShield — Калькулятор поліса</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">🛡</span>
+      <span>BlueShield страхування</span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">Головна</a>
+      <a href="about.html">Про нас</a>
+      <a href="types.html">Види страхування</a>
+      <a href="calculator.html">Калькулятор</a>
+      <a href="contacts.html">Контакти</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-card card">
+        <span class="badge">Інтерактивний сервіс</span>
+        <h1>Калькулятор страхового поліса</h1>
+        <p>На цій сторінці реалізовано калькулятор, який допомагає швидко визначити вартість страхового поліса. Модель побудована на кількох змінних: тип страхування, строк дії поліса, страхова сума, вік клієнта та додаткові параметри покриття.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="calc-wrap card">
+        <div class="form-grid">
+          <div class="field">
+            <label for="insuranceType">Тип страхування</label>
+            <select id="insuranceType">
+              <option value="">Оберіть тип</option>
+              <option value="auto">Автострахування</option>
+              <option value="travel">Туристичне страхування</option>
+              <option value="health">Медичне страхування</option>
+              <option value="property">Страхування майна</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="term">Строк дії (у місяцях)</label>
+            <input id="term" type="number" min="1" max="24" placeholder="Наприклад, 12">
+          </div>
+          <div class="field">
+            <label for="amount">Страхова сума, грн</label>
+            <input id="amount" type="number" min="10000" step="1000" placeholder="Наприклад, 150000">
+          </div>
+          <div class="field">
+            <label for="age">Вік клієнта</label>
+            <input id="age" type="number" min="18" max="90" placeholder="Наприклад, 30">
+          </div>
+          <div class="field">
+            <label for="extraRisks">Додаткові ризики</label>
+            <select id="extraRisksSelect" onchange="document.getElementById('extraRisks').checked = this.value === 'yes'">
+              <option value="no">Ні</option>
+              <option value="yes">Так</option>
+            </select>
+            <input id="extraRisks" type="checkbox" hidden>
+          </div>
+          <div class="field">
+            <label for="franchise">Франшиза</label>
+            <select id="franchiseSelect" onchange="document.getElementById('franchise').checked = this.value === 'yes'">
+              <option value="no">Без франшизи</option>
+              <option value="yes">З франшизою</option>
+            </select>
+            <input id="franchise" type="checkbox" hidden>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" onclick="calculateInsurance()">Розрахувати вартість</button>
+        </div>
+        <div class="result-box" id="result">
+          <strong>Тут з’явиться розрахована вартість поліса після заповнення полів.</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="info-banner card">
+        <h2>Принцип роботи моделі</h2>
+        <p>Для різних типів страхування задано різні базові ставки. Після цього ставка коригується залежно від строку дії поліса, вікової категорії клієнта, наявності додаткових ризиків і вибору франшизи. Такий підхід демонструє, як JavaScript може використовуватися для автоматизації розрахунків у бізнес-застосунках.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <strong>BlueShield страхування</strong><br>
+      Надійні страхові рішення для життя, подорожей, майна та транспорту.
+    </div>
+    <div class="signature">Анна Пчеловська ФТБ 4-9</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
